@@ -80,12 +80,18 @@ export default {
 			backgroundImage: {
 				'gradient-neural': 'var(--gradient-neural)',
 				'gradient-primary': 'var(--gradient-primary)',
+				'gradient-hero': 'var(--gradient-hero)',
 				'gradient-success': 'var(--gradient-success)',
-				'gradient-danger': 'var(--gradient-danger)'
+				'gradient-danger': 'var(--gradient-danger)',
+				'gradient-warning': 'var(--gradient-warning)',
+				'gradient-glass': 'var(--gradient-glass)'
 			},
 			boxShadow: {
 				'neural': 'var(--shadow-neural)',
-				'glow': 'var(--shadow-glow)'
+				'glow': 'var(--shadow-glow)',
+				'card': 'var(--shadow-card)',
+				'floating': 'var(--shadow-floating)',
+				'inset': 'var(--shadow-inset)'
 			},
 			keyframes: {
 				'accordion-down': {
@@ -115,13 +121,23 @@ export default {
 				'scan': {
 					'0%': { transform: 'translateX(-100%)' },
 					'100%': { transform: 'translateX(100%)' }
+				},
+				'float': {
+					'0%, 100%': { transform: 'translateY(0px)' },
+					'50%': { transform: 'translateY(-10px)' }
+				},
+				'glow-pulse': {
+					'0%, 100%': { boxShadow: 'var(--shadow-neural)' },
+					'50%': { boxShadow: 'var(--shadow-glow)' }
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
 				'accordion-up': 'accordion-up 0.2s ease-out',
 				'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
-				'scan': 'scan 2s ease-in-out infinite'
+				'scan': 'scan 2s ease-in-out infinite',
+				'float': 'float 6s ease-in-out infinite',
+				'glow-pulse': 'glow-pulse 3s ease-in-out infinite'
 			}
 		}
 	},
