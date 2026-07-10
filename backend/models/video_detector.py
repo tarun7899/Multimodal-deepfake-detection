@@ -45,10 +45,17 @@ class VideoDetector:
         self.max_frames = min(int(os.environ.get("VIDEO_MAX_FRAMES", max_frames)), 40)
         
         # Default FakeFormer repository path
-        # Repository is at: D:\pre trained models\fake_former\FakeFormer-main
-        # Model checkpoints are at: D:\pre trained models\fake_former
-        default_repo_path = Path(r"D:\pre trained models\fake_former\FakeFormer-main")
-        self.repo_path = Path(repo_path) if repo_path else default_repo_path
+        # Priority: 1) Environment variable, 2) Constructor parameter, 3) Relative path
+        env_repo_path = os.environ.get("FAKEFORMER_REPO_PATH")
+        
+        if repo_path:
+            self.repo_path = Path(repo_path)
+        elif env_repo_path:
+            self.repo_path = Path(env_repo_path)
+        else:
+            # Relative path for GitHub users (models/FakeFormer/FakeFormer-main)
+            project_root = Path(__file__).parent.parent.parent
+            self.repo_path = project_root / "models" / "FakeFormer" / "FakeFormer-main"
         
         if not self.repo_path.exists():
             raise FileNotFoundError(
@@ -63,8 +70,12 @@ class VideoDetector:
         sys.path.insert(0, str(self.repo_path))
         
         # Find model checkpoint file
+        env_model_path = os.environ.get("FAKEFORMER_MODEL_PATH")
+        
         if model_path:
             self.model_path = Path(model_path)
+        elif env_model_path:
+            self.model_path = Path(env_model_path)
         else:
             # Model checkpoints are in the parent directory of the repository
             # i.e., D:\pre trained models\fake_former (where .pth files are located)

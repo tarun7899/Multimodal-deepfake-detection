@@ -32,8 +32,9 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_SYNCNET_ROOT = Path(r"D:\models\syncnet_python-master")
-DEFAULT_MODEL_PATH = DEFAULT_SYNCNET_ROOT / "data" / "syncnet_v2.model"
+# SyncNet default paths (relative)
+DEFAULT_SYNCNET_ROOT = None  # Will be set relative to project root
+DEFAULT_MODEL_PATH = None  # Will be set relative to repo_path
 
 # SyncNet confidence above this threshold is treated as synchronized.
 SYNC_CONF_THRESHOLD = 5.0
@@ -73,12 +74,26 @@ class SyncNetDetector:
         vshift: int = 15,
         min_track: int = 25,
     ) -> None:
-        self.repo_path = Path(
-            repo_path or os.environ.get("SYNCNET_REPO_PATH", DEFAULT_SYNCNET_ROOT)
-        )
-        self.model_path = Path(
-            model_path or os.environ.get("SYNCNET_MODEL_PATH", DEFAULT_MODEL_PATH)
-        )
+        # Priority: 1) Constructor parameter, 2) Environment variable, 3) Relative path
+        env_repo_path = os.environ.get("SYNCNET_REPO_PATH")
+        env_model_path = os.environ.get("SYNCNET_MODEL_PATH")
+        
+        if repo_path:
+            self.repo_path = Path(repo_path)
+        elif env_repo_path:
+            self.repo_path = Path(env_repo_path)
+        else:
+            # Relative path for GitHub users (models/SyncNet/syncnet_python-master)
+            project_root = Path(__file__).parent.parent.parent
+            self.repo_path = project_root / "models" / "SyncNet" / "syncnet_python-master"
+        
+        if model_path:
+            self.model_path = Path(model_path)
+        elif env_model_path:
+            self.model_path = Path(env_model_path)
+        else:
+            # Default model path based on repo_path
+            self.model_path = self.repo_path / "data" / "syncnet_v2.model"
         self.tmp_dir = Path(tmp_dir) if tmp_dir else self.repo_path / "data" / "work" / "pytmp"
         self.confidence_threshold = confidence_threshold
         self.sync_threshold = sync_threshold

@@ -36,6 +36,10 @@ __pycache__/
 backend/uploads/*
 !backend/uploads/.gitkeep
 
+# Pretrained models (download separately)
+models/
+
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -7,11 +7,7 @@ A full-stack application for detecting deepfake content in audio and video using
 ### Prerequisites
 - Python 3.8+
 - Node.js 16+
-- FakeFormer repository at `D:\pre trained models\fake_former\FakeFormer-main`
-- FakeFormer model checkpoints at `D:\pre trained models\fake_former` (TopDownDetector_*.pth files)
-- AASIST model at `D:\aasist-main\aasist-main`
-- SyncNet repository at `D:\models\syncnet_python-master`
-- SyncNet weights at `D:\models\syncnet_python-master\data\syncnet_v2.model`
+- Pretrained models (see Model Setup below)
 
 ### Installation
 
@@ -25,6 +21,46 @@ pip install -r requirements.txt
 ```bash
 npm install
 ```
+
+3. **Model Setup**
+
+The project requires pretrained models. Create the following directory structure and download the models:
+
+```
+deepfake-fusion-detect/
+├── models/
+│   ├── FakeFormer/
+│   │   ├── FakeFormer-main/          # Download FakeFormer repository
+│   │   └── *.pth                     # Download FakeFormer model checkpoints
+│   ├── AASIST/
+│   │   └── aasist-main/              # Download AASIST repository
+│   └── SyncNet/
+│       └── syncnet_python-master/    # Download SyncNet repository
+```
+
+**Option 1: Use Relative Paths (Recommended for GitHub users)**
+- Place models in the `models/` directory as shown above
+- The code will automatically detect and use these paths
+
+**Option 2: Use Environment Variables**
+```bash
+# Windows
+set FAKEFORMER_REPO_PATH=C:\path\to\FakeFormer-main
+set FAKEFORMER_MODEL_PATH=C:\path\to\model.pth
+set AASIST_ROOT=C:\path\to\aasist-main
+set SYNCNET_REPO_PATH=C:\path\to\syncnet_python-master
+
+# Linux/Mac
+export FAKEFORMER_REPO_PATH=/path/to/FakeFormer-main
+export FAKEFORMER_MODEL_PATH=/path/to/model.pth
+export AASIST_ROOT=/path/to/aasist-main
+export SYNCNET_REPO_PATH=/path/to/syncnet_python-master
+```
+
+**Model Download Links:**
+- **FakeFormer**: [Download from official repository](https://github.com/yourusername/FakeFormer)
+- **AASIST**: [Download from official repository](https://github.com/yourusername/AASIST)
+- **SyncNet**: [Download from official repository](https://github.com/yourusername/syncnet_python-master)
 
 ### Running
 
@@ -46,13 +82,16 @@ http://localhost:8080
 
 ## Configuration
 
-Set environment variables (optional):
+Set environment variables (optional, overrides relative paths):
 ```bash
-FAKEFORMER_REPO_PATH=D:\pre trained models\fake_former\FakeFormer-main
-FAKEFORMER_MODEL_PATH=D:\pre trained models\fake_former\TopDownDetector_ViTSmall112_hm10_8SBI_Overlap100_MSE_AdamW_IN_5e5_FZ5_Batch32_200epochs_Drop0.2_Decay1e4_model_best.pth
-AASIST_ROOT=D:\aasist-main\aasist-main
-SYNCNET_REPO_PATH=D:\models\syncnet_python-master
-SYNCNET_MODEL_PATH=D:\models\syncnet_python-master\data\syncnet_v2.model
+# Model paths (optional if using relative structure)
+FAKEFORMER_REPO_PATH=/path/to/FakeFormer-main
+FAKEFORMER_MODEL_PATH=/path/to/model.pth
+AASIST_ROOT=/path/to/aasist-main
+SYNCNET_REPO_PATH=/path/to/syncnet_python-master
+SYNCNET_MODEL_PATH=/path/to/syncnet_v2.model
+
+# Other settings
 SYNCNET_MIN_TRACK=25
 PORT=5000
 VITE_API_BASE_URL=http://localhost:5000
@@ -74,6 +113,10 @@ VITE_API_BASE_URL=http://localhost:5000
 │   ├── requirements.txt
 │   ├── models/             # Audio, video, and fusion detectors
 │   └── utils/              # File upload helpers
+├── models/                 # Pretrained models (download separately)
+│   ├── FakeFormer/
+│   ├── AASIST/
+│   └── SyncNet/
 ├── src/                    # React frontend
 │   ├── components/
 │   └── pages/

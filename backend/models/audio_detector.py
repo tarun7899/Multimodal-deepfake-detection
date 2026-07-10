@@ -16,13 +16,16 @@ import torch
 import torch.nn.functional as F
 
 # AASIST pretrained model repository path
-# Default path: D:\aasist-main\aasist-main
-# Can be overridden with AASIST_ROOT environment variable
-DEFAULT_ROOT = Path(r"D:\aasist-main\aasist-main")
+# Priority: 1) Environment variable, 2) Relative path
 ENV_ROOT = os.getenv("AASIST_ROOT")
 ENV_CONFIG = os.getenv("AASIST_CONFIG")
 
-AASIST_ROOT = Path(ENV_ROOT).expanduser() if ENV_ROOT else DEFAULT_ROOT
+if ENV_ROOT:
+    AASIST_ROOT = Path(ENV_ROOT).expanduser()
+else:
+    # Relative path for GitHub users (models/AASIST/aasist-main)
+    project_root = Path(__file__).parent.parent.parent
+    AASIST_ROOT = project_root / "models" / "AASIST" / "aasist-main"
 DEFAULT_MAX_SAMPLES = 64600
 
 
