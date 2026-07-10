@@ -1,133 +1,321 @@
 # Multimodal Deepfake Detection
 
-A full-stack application for detecting deepfake content in audio and video using AI models.
+A full-stack AI-powered web application for detecting deepfake content using **Audio Detection**, **Video Detection**, **Lip-Sync Detection**, and **Multimodal Fusion Detection**. The project combines multiple pretrained deep learning models to classify uploaded media as **Real** or **Fake** through an interactive React and Flask web interface.
 
-## Quick Start
+---
 
-### Prerequisites
-- Python 3.8+
-- Node.js 16+
-- Pretrained models (see Model Setup below)
+# Features
 
-### Installation
+- Audio Deepfake Detection
+- Video Deepfake Detection
+- Lip-Sync Detection
+- Multimodal Fusion Detection
+- Confidence Score Prediction
+- Evaluation Report Generation
+- React + Flask Web Interface
+- REST API Support
 
-1. **Backend Setup**
+---
+
+# Technologies Used
+
+## Frontend
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+
+## Backend
+
+- Python
+- Flask
+- OpenCV
+- PyTorch
+- TensorFlow
+
+## AI Models
+
+- FakeFormer
+- AASIST
+- SyncNet
+- WavLM
+
+---
+
+# Prerequisites
+
+Before running the project, install:
+
+- Python 3.8 or above
+- Node.js 16 or above
+- Git
+
+---
+
+# Installation
+
+## Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/tarun7899/Multimodal-deepfake-detection.git
+```
+
+Go inside the project
+
+```bash
+cd Multimodal-deepfake-detection
+```
+
+---
+
+## Step 2: Install Backend Dependencies
+
 ```bash
 cd backend
 pip install -r requirements.txt
 ```
 
-2. **Frontend Setup**
+---
+
+## Step 3: Install Frontend Dependencies
+
+Return to the project root and run:
+
 ```bash
 npm install
 ```
 
-3. **Model Setup**
+---
 
-The project requires pretrained models. Create the following directory structure and download the models:
+# Pretrained Model Setup
+
+This project requires pretrained deep learning models.
+
+Since these model files exceed GitHub's file size limit, they are **not included** in this repository.
+
+---
+
+## Step 1: Download the Pretrained Models
+
+Download all pretrained models from the following Google Drive folder:
+
+**Google Drive**
 
 ```
-deepfake-fusion-detect/
+PASTE YOUR GOOGLE DRIVE FOLDER LINK HERE
+```
+
+---
+
+## Step 2: Extract the Downloaded Files
+
+Extract the downloaded files into the **models** folder located in the project root.
+
+Your folder structure **must** look exactly like this:
+
+```
+Multimodal-deepfake-detection/
+
+├── backend/
+
 ├── models/
-│   ├── FakeFormer/
-│   │   ├── FakeFormer-main/          # Download FakeFormer repository
-│   │   └── *.pth                     # Download FakeFormer model checkpoints
-│   ├── AASIST/
-│   │   └── aasist-main/              # Download AASIST repository
-│   └── SyncNet/
-│       └── syncnet_python-master/    # Download SyncNet repository
+│
+├── FakeFormer/
+│   ├── FakeFormer-main/
+│   └── (FakeFormer pretrained model files)
+
+├── AASIST/
+│   └── aasist-main/
+
+└── SyncNet/
+    └── syncnet_python-master/
+
+├── src/
+
+├── package.json
+
+└── README.md
 ```
 
-**Option 1: Use Relative Paths (Recommended for GitHub users)**
-- Place models in the `models/` directory as shown above
-- The code will automatically detect and use these paths
+---
 
-**Option 2: Use Environment Variables**
-```bash
-# Windows
-set FAKEFORMER_REPO_PATH=C:\path\to\FakeFormer-main
-set FAKEFORMER_MODEL_PATH=C:\path\to\model.pth
-set AASIST_ROOT=C:\path\to\aasist-main
-set SYNCNET_REPO_PATH=C:\path\to\syncnet_python-master
+## Important
 
-# Linux/Mac
-export FAKEFORMER_REPO_PATH=/path/to/FakeFormer-main
-export FAKEFORMER_MODEL_PATH=/path/to/model.pth
-export AASIST_ROOT=/path/to/aasist-main
-export SYNCNET_REPO_PATH=/path/to/syncnet_python-master
-```
+- Do **NOT** rename any folders.
+- Keep the downloaded folder structure exactly as provided.
+- The project uses **relative paths**, so **no code changes or path modifications are required**.
+- Simply download the models and place them inside the **models** folder.
 
-**Model Download Links:**
-- **FakeFormer**: [Download from official repository](https://github.com/yourusername/FakeFormer)
-- **AASIST**: [Download from official repository](https://github.com/yourusername/AASIST)
-- **SyncNet**: [Download from official repository](https://github.com/yourusername/syncnet_python-master)
+---
 
-### Running
+# Running the Application
 
-1. **Start Backend** (Terminal 1)
+## Start the Backend
+
+Open a terminal.
+
 ```bash
 cd backend
 python app.py
 ```
 
-2. **Start Frontend** (Terminal 2)
+---
+
+## Start the Frontend
+
+Open another terminal.
+
 ```bash
 npm run dev
 ```
 
-3. **Access Application**
+---
+
+## Access the Application
+
+Open your browser and visit:
+
 ```
 http://localhost:8080
 ```
 
-## Configuration
+---
 
-Set environment variables (optional, overrides relative paths):
-```bash
-# Model paths (optional if using relative structure)
-FAKEFORMER_REPO_PATH=/path/to/FakeFormer-main
-FAKEFORMER_MODEL_PATH=/path/to/model.pth
-AASIST_ROOT=/path/to/aasist-main
-SYNCNET_REPO_PATH=/path/to/syncnet_python-master
-SYNCNET_MODEL_PATH=/path/to/syncnet_v2.model
+# API Endpoints
 
-# Other settings
-SYNCNET_MIN_TRACK=25
-PORT=5000
-VITE_API_BASE_URL=http://localhost:5000
-```
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | `/health` | Check backend health |
+| POST | `/predict/audio` | Audio deepfake detection |
+| POST | `/predict/video` | Video deepfake detection |
+| POST | `/predict/lipsync` | Lip-sync detection |
+| POST | `/predict/fusion` | Multimodal fusion detection |
 
-## API Endpoints
+---
 
-- `GET /health` - Health check
-- `POST /predict/video` - Video detection
-- `POST /predict/audio` - Audio detection
-- `POST /predict/lipsync` - SyncNet lip synchronization detection only
-- `POST /predict/fusion` - Combined detection
-
-## Project Structure
+# Project Structure
 
 ```
+Multimodal-deepfake-detection/
+
 ├── backend/
-│   ├── app.py              # Flask API server
+│   ├── app.py
 │   ├── requirements.txt
-│   ├── models/             # Audio, video, and fusion detectors
-│   └── utils/              # File upload helpers
-├── models/                 # Pretrained models (download separately)
+│   ├── models/
+│   │   ├── audio_detector.py
+│   │   ├── video_detector.py
+│   │   ├── fusion_detector.py
+│   │   └── syncnet_detector.py
+│   │
+│   ├── uploads/
+│   ├── utils/
+│   └── eval_reports/
+│
+├── models/
 │   ├── FakeFormer/
 │   ├── AASIST/
 │   └── SyncNet/
-├── src/                    # React frontend
-│   ├── components/
-│   └── pages/
-├── index.html
+│
+├── src/
+│
 ├── package.json
+├── README.md
 └── vite.config.ts
 ```
 
-## Troubleshooting
+---
 
-- **"Failed to fetch"**: Start the backend first with `python app.py` in the `backend` folder.
-- **Model errors**: Check `http://localhost:5000/health` for `audio_error` / `video_error` / `syncnet_error` and verify model paths.
-- **SyncNet says dependency missing**: Run `pip install -r backend/requirements.txt` in the same Python environment used to start `backend/app.py`.
-- **SyncNet cannot find a face track**: Use a video with a clear, front-facing talking face, or lower `SYNCNET_MIN_TRACK` for short clips.
+# Troubleshooting
+
+### Backend not starting
+
+Make sure all Python packages are installed.
+
+```bash
+pip install -r backend/requirements.txt
+```
+
+---
+
+### Frontend not starting
+
+Install Node dependencies.
+
+```bash
+npm install
+```
+
+---
+
+### Model Not Found Error
+
+Ensure that:
+
+- The pretrained models have been downloaded.
+- They are placed inside the **models** folder.
+- The folder structure matches the one shown in this README.
+
+---
+
+### "Failed to Fetch"
+
+Start the backend before launching the frontend.
+
+Backend:
+
+```bash
+cd backend
+python app.py
+```
+
+Frontend:
+
+```bash
+npm run dev
+```
+
+---
+
+### SyncNet Face Track Error
+
+Use a video that contains a clear, front-facing talking face.
+
+---
+
+# Screenshots
+
+Add screenshots of your application here.
+
+Example:
+
+- Home Page
+- Audio Detection
+- Video Detection
+- Fusion Detection
+- Prediction Result
+- Evaluation Report
+
+---
+
+# Future Improvements
+
+- Real-time webcam detection
+- Live microphone detection
+- Batch file processing
+- Cloud deployment
+- Improved multimodal fusion accuracy
+
+---
+
+# Author
+
+**Tarun**
+
+Bachelor of Engineering
+
+Information Science and Engineering
+
+GitHub:
+
+https://github.com/tarun7899
