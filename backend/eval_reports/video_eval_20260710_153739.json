@@ -1,0 +1,924 @@
+{
+  "generated_at": "2026-07-10T15:37:39.601585+00:00",
+  "real_dir": "D:\\models\\FaceForensics++\\real",
+  "fake_dir": "D:\\models\\FaceForensics++\\fake",
+  "metrics": {
+    "total_files": 100,
+    "evaluated": 100,
+    "failed": 0,
+    "correct": 68,
+    "incorrect": 32,
+    "accuracy": 0.68,
+    "precision": 0.8214285714285714,
+    "recall": 0.46,
+    "f1": 0.5897435897435898,
+    "specificity": 0.9,
+    "true_positives": 23,
+    "true_negatives": 45,
+    "false_positives": 5,
+    "false_negatives": 27,
+    "avg_processing_time": 97.06227992800032
+  },
+  "results": [
+    {
+      "file": "12__walk_down_hall_angry.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.3232698238441212,
+      "correct": true,
+      "processing_time": 52.57871669999804,
+      "error": null
+    },
+    {
+      "file": "12__walking_and_outside_surprised.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.3015554365709036,
+      "correct": true,
+      "processing_time": 55.088160600000265,
+      "error": null
+    },
+    {
+      "file": "12__walking_down_indoor_hall_disgust.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.17368952714178412,
+      "correct": true,
+      "processing_time": 55.44276650000029,
+      "error": null
+    },
+    {
+      "file": "12__walking_down_street_outside_angry.mp4",
+      "true_label": "Real",
+      "predicted_label": "Fake",
+      "confidence": 0.5738452604909348,
+      "correct": false,
+      "processing_time": 51.2946136999999,
+      "error": null
+    },
+    {
+      "file": "12__walking_outside_cafe_disgusted.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.21418336293233703,
+      "correct": true,
+      "processing_time": 51.16292220000105,
+      "error": null
+    },
+    {
+      "file": "13__exit_phone_room.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.34672009680857485,
+      "correct": true,
+      "processing_time": 50.680788100002246,
+      "error": null
+    },
+    {
+      "file": "13__hugging_happy.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.1330245671334218,
+      "correct": true,
+      "processing_time": 53.105844600002456,
+      "error": null
+    },
+    {
+      "file": "13__kitchen_pan.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.1407603950337561,
+      "correct": true,
+      "processing_time": 52.255431300000055,
+      "error": null
+    },
+    {
+      "file": "13__kitchen_still.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.046626868450359106,
+      "correct": true,
+      "processing_time": 53.0677328999991,
+      "error": null
+    },
+    {
+      "file": "13__outside_talking_pan_laughing.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.12634035131371787,
+      "correct": true,
+      "processing_time": 51.89861630000087,
+      "error": null
+    },
+    {
+      "file": "13__outside_talking_still_laughing.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.06497305506106246,
+      "correct": true,
+      "processing_time": 50.896667900000466,
+      "error": null
+    },
+    {
+      "file": "13__podium_speech_happy.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.13748430718928914,
+      "correct": true,
+      "processing_time": 143.69126250000045,
+      "error": null
+    },
+    {
+      "file": "13__secret_conversation.mp4",
+      "true_label": "Real",
+      "predicted_label": "Fake",
+      "confidence": 0.690931174036817,
+      "correct": false,
+      "processing_time": 49.85850610000125,
+      "error": null
+    },
+    {
+      "file": "13__talking_against_wall.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.43625219142491645,
+      "correct": true,
+      "processing_time": 48.94468689999849,
+      "error": null
+    },
+    {
+      "file": "13__talking_angry_couch.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.12099160047449672,
+      "correct": true,
+      "processing_time": 52.11719079999966,
+      "error": null
+    },
+    {
+      "file": "13__walk_down_hall_angry.mp4",
+      "true_label": "Real",
+      "predicted_label": "Fake",
+      "confidence": 0.5548710691579262,
+      "correct": false,
+      "processing_time": 199.1867968000006,
+      "error": null
+    },
+    {
+      "file": "13__walking_and_outside_surprised.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.29528515266703603,
+      "correct": true,
+      "processing_time": 59.770947400000296,
+      "error": null
+    },
+    {
+      "file": "13__walking_down_indoor_hall_disgust.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.17368952714178412,
+      "correct": true,
+      "processing_time": 59.759381799998664,
+      "error": null
+    },
+    {
+      "file": "13__walking_down_street_outside_angry.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.4292069365473141,
+      "correct": true,
+      "processing_time": 56.74570650000169,
+      "error": null
+    },
+    {
+      "file": "13__walking_outside_cafe_disgusted.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.29790803935724736,
+      "correct": true,
+      "processing_time": 58.586845199999516,
+      "error": null
+    },
+    {
+      "file": "14__exit_phone_room.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.18205154310126853,
+      "correct": true,
+      "processing_time": 56.83647800000108,
+      "error": null
+    },
+    {
+      "file": "14__hugging_happy.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.24379967444014677,
+      "correct": true,
+      "processing_time": 56.21542099999715,
+      "error": null
+    },
+    {
+      "file": "14__kitchen_pan.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.11611294036913666,
+      "correct": true,
+      "processing_time": 61.31836910000129,
+      "error": null
+    },
+    {
+      "file": "14__kitchen_still.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.012114027048116403,
+      "correct": true,
+      "processing_time": 49.50017339999977,
+      "error": null
+    },
+    {
+      "file": "14__outside_talking_pan_laughing.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.0502680809034529,
+      "correct": true,
+      "processing_time": 50.444382900001074,
+      "error": null
+    },
+    {
+      "file": "14__outside_talking_still_laughing.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.04857352020893954,
+      "correct": true,
+      "processing_time": 49.741143200000806,
+      "error": null
+    },
+    {
+      "file": "14__podium_speech_happy.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.15146535268041322,
+      "correct": true,
+      "processing_time": 3350.7657949999993,
+      "error": null
+    },
+    {
+      "file": "14__secret_conversation.mp4",
+      "true_label": "Real",
+      "predicted_label": "Fake",
+      "confidence": 0.6254021903534558,
+      "correct": false,
+      "processing_time": 47.54511260000072,
+      "error": null
+    },
+    {
+      "file": "14__talking_against_wall.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.11055504367601429,
+      "correct": true,
+      "processing_time": 47.429456600002595,
+      "error": null
+    },
+    {
+      "file": "14__talking_angry_couch.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.09367309092996894,
+      "correct": true,
+      "processing_time": 47.877444800000376,
+      "error": null
+    },
+    {
+      "file": "14__walk_down_hall_angry.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.2628965714977924,
+      "correct": true,
+      "processing_time": 111.30456680000134,
+      "error": null
+    },
+    {
+      "file": "14__walking_and_outside_surprised.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.13856675151294015,
+      "correct": true,
+      "processing_time": 48.94395580000128,
+      "error": null
+    },
+    {
+      "file": "14__walking_down_indoor_hall_disgust.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.3126034536828,
+      "correct": true,
+      "processing_time": 49.419920100001036,
+      "error": null
+    },
+    {
+      "file": "14__walking_down_street_outside_angry.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.18130883562193745,
+      "correct": true,
+      "processing_time": 48.11639620000278,
+      "error": null
+    },
+    {
+      "file": "14__walking_outside_cafe_disgusted.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.13375847102033,
+      "correct": true,
+      "processing_time": 47.084435500000836,
+      "error": null
+    },
+    {
+      "file": "15__exit_phone_room.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.23535224795302917,
+      "correct": true,
+      "processing_time": 46.7823232999981,
+      "error": null
+    },
+    {
+      "file": "15__hugging_happy.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.1052378446357505,
+      "correct": true,
+      "processing_time": 49.24440890000187,
+      "error": null
+    },
+    {
+      "file": "15__kitchen_pan.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.2653498106324991,
+      "correct": true,
+      "processing_time": 50.17948139999862,
+      "error": null
+    },
+    {
+      "file": "15__kitchen_still.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.35128562266408786,
+      "correct": true,
+      "processing_time": 49.90720209999927,
+      "error": null
+    },
+    {
+      "file": "15__outside_talking_pan_laughing.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.015132405600571192,
+      "correct": true,
+      "processing_time": 51.188350500000524,
+      "error": null
+    },
+    {
+      "file": "15__outside_talking_still_laughing.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.05169812802420341,
+      "correct": true,
+      "processing_time": 49.518224600000394,
+      "error": null
+    },
+    {
+      "file": "15__podium_speech_happy.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.19592503512040146,
+      "correct": true,
+      "processing_time": 49.925680700001976,
+      "error": null
+    },
+    {
+      "file": "15__talking_against_wall.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.04380053540308277,
+      "correct": true,
+      "processing_time": 50.12742749999961,
+      "error": null
+    },
+    {
+      "file": "15__talking_angry_couch.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.4521358696831088,
+      "correct": true,
+      "processing_time": 51.315666799997416,
+      "error": null
+    },
+    {
+      "file": "15__walk_down_hall_angry.mp4",
+      "true_label": "Real",
+      "predicted_label": "Fake",
+      "confidence": 0.6715731844939462,
+      "correct": false,
+      "processing_time": 48.962018300000636,
+      "error": null
+    },
+    {
+      "file": "15__walking_and_outside_surprised.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.09738657784622376,
+      "correct": true,
+      "processing_time": 147.21812970000246,
+      "error": null
+    },
+    {
+      "file": "15__walking_down_indoor_hall_disgust.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.23106823398454518,
+      "correct": true,
+      "processing_time": 51.75514699999985,
+      "error": null
+    },
+    {
+      "file": "15__walking_down_street_outside_angry.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.48630757736514274,
+      "correct": true,
+      "processing_time": 48.82795779999651,
+      "error": null
+    },
+    {
+      "file": "15__walking_outside_cafe_disgusted.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.15202453898913817,
+      "correct": true,
+      "processing_time": 49.13935280000078,
+      "error": null
+    },
+    {
+      "file": "16__exit_phone_room.mp4",
+      "true_label": "Real",
+      "predicted_label": "Real",
+      "confidence": 0.2515754257390362,
+      "correct": true,
+      "processing_time": 73.20736200000101,
+      "error": null
+    },
+    {
+      "file": "01_02__outside_talking_still_laughing__YVGY8LOK.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.6754009089754023,
+      "correct": true,
+      "processing_time": 62.00040409999929,
+      "error": null
+    },
+    {
+      "file": "01_02__walk_down_hall_angry__YVGY8LOK.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.3136396364383904,
+      "correct": false,
+      "processing_time": 82.07432329999938,
+      "error": null
+    },
+    {
+      "file": "01_03__hugging_happy__ISF9SP4G.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.11000903746422208,
+      "correct": false,
+      "processing_time": 84.4876320000003,
+      "error": null
+    },
+    {
+      "file": "01_03__podium_speech_happy__480LQD1C.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.08165719520983966,
+      "correct": false,
+      "processing_time": 81.7569653999999,
+      "error": null
+    },
+    {
+      "file": "01_03__talking_against_wall__JZUXXFRB.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.05936410971153792,
+      "correct": false,
+      "processing_time": 82.09430659999998,
+      "error": null
+    },
+    {
+      "file": "01_11__meeting_serious__9OM3VE0Y.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.7667759532713181,
+      "correct": true,
+      "processing_time": 82.6824658000005,
+      "error": null
+    },
+    {
+      "file": "01_11__secret_conversation__4OJNJLOO.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.0473870691958976,
+      "correct": false,
+      "processing_time": 81.94865140000184,
+      "error": null
+    },
+    {
+      "file": "01_11__talking_against_wall__9229VVZ3.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.18578250651977246,
+      "correct": false,
+      "processing_time": 81.61005980000118,
+      "error": null
+    },
+    {
+      "file": "01_11__walking_outside_cafe_disgusted__FAFWDR4W.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.8670407046211785,
+      "correct": true,
+      "processing_time": 105.98278399999981,
+      "error": null
+    },
+    {
+      "file": "01_12__outside_talking_pan_laughing__TNI7KUZ6.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.21053093345797924,
+      "correct": false,
+      "processing_time": 81.89028639999742,
+      "error": null
+    },
+    {
+      "file": "01_20__outside_talking_pan_laughing__OTGHOG4Z.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.5561209699589513,
+      "correct": true,
+      "processing_time": 84.87519940000129,
+      "error": null
+    },
+    {
+      "file": "01_20__outside_talking_still_laughing__FW94AIMJ.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.3085813986950828,
+      "correct": false,
+      "processing_time": 97.41302400000131,
+      "error": null
+    },
+    {
+      "file": "01_21__walk_down_hall_angry__03X7CELV.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.6516545567254433,
+      "correct": true,
+      "processing_time": 81.56623000000036,
+      "error": null
+    },
+    {
+      "file": "01_27__hugging_happy__ZYCZ30C0.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.1134272833247822,
+      "correct": false,
+      "processing_time": 83.9492070999986,
+      "error": null
+    },
+    {
+      "file": "01_27__outside_talking_still_laughing__ZYCZ30C0.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.21867784810096486,
+      "correct": false,
+      "processing_time": 83.2588685999981,
+      "error": null
+    },
+    {
+      "file": "01_27__walking_outside_cafe_disgusted__ZYCZ30C0.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.1378324913521367,
+      "correct": false,
+      "processing_time": 83.20415759999742,
+      "error": null
+    },
+    {
+      "file": "02_01__secret_conversation__YVGY8LOK.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.8773134560742729,
+      "correct": true,
+      "processing_time": 82.96118479999859,
+      "error": null
+    },
+    {
+      "file": "02_03__walking_down_street_outside_angry__QH3Y0IG0.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.2946568771966295,
+      "correct": false,
+      "processing_time": 83.7920718000023,
+      "error": null
+    },
+    {
+      "file": "02_03__walking_outside_cafe_disgusted__QH3Y0IG0.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.9689385283376847,
+      "correct": true,
+      "processing_time": 84.31689420000112,
+      "error": null
+    },
+    {
+      "file": "02_06__podium_speech_happy__N8OSN8P6.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.8953390928454681,
+      "correct": true,
+      "processing_time": 83.70808620000025,
+      "error": null
+    },
+    {
+      "file": "02_06__talking_angry_couch__GH8TGTBS.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.989408775840196,
+      "correct": true,
+      "processing_time": 85.96388149999984,
+      "error": null
+    },
+    {
+      "file": "02_06__talking_angry_couch__MKZTXQ2T.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.9398098972913905,
+      "correct": true,
+      "processing_time": 364.03900220000287,
+      "error": null
+    },
+    {
+      "file": "02_06__walking_and_outside_surprised__N8OSN8P6.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.4966512388124541,
+      "correct": false,
+      "processing_time": 43.32392619999882,
+      "error": null
+    },
+    {
+      "file": "02_06__walking_down_indoor_hall_disgust__U6MDWIHG.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.20916782865170508,
+      "correct": false,
+      "processing_time": 41.272721600002114,
+      "error": null
+    },
+    {
+      "file": "02_07__meeting_serious__1JCLEEBQ.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.898298650828092,
+      "correct": true,
+      "processing_time": 41.839535900002375,
+      "error": null
+    },
+    {
+      "file": "02_07__walk_down_hall_angry__U7DEOZNV.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.9766443115141928,
+      "correct": true,
+      "processing_time": 42.02574380000078,
+      "error": null
+    },
+    {
+      "file": "02_07__walking_and_outside_surprised__1VMZUH1W.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.4705801362346264,
+      "correct": false,
+      "processing_time": 47.827921300002345,
+      "error": null
+    },
+    {
+      "file": "02_07__walking_down_street_outside_angry__O4SXNLRL.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.8786113329645424,
+      "correct": true,
+      "processing_time": 44.65738499999861,
+      "error": null
+    },
+    {
+      "file": "02_09__exit_phone_room__HIH8YA82.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.43200134998042017,
+      "correct": false,
+      "processing_time": 56.69548600000053,
+      "error": null
+    },
+    {
+      "file": "02_09__kitchen_pan__HIH8YA82.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.9865371927281437,
+      "correct": true,
+      "processing_time": 52.9462182999996,
+      "error": null
+    },
+    {
+      "file": "02_12__podium_speech_happy__9D2ZHEKW.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.25249393095337247,
+      "correct": false,
+      "processing_time": 45.07866110000032,
+      "error": null
+    },
+    {
+      "file": "02_13__exit_phone_room__CP5HFV3K.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.28589125591145753,
+      "correct": false,
+      "processing_time": 48.11782780000067,
+      "error": null
+    },
+    {
+      "file": "02_13__outside_talking_pan_laughing__2YSYT2N3.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.10972038910608398,
+      "correct": false,
+      "processing_time": 49.07283670000106,
+      "error": null
+    },
+    {
+      "file": "02_13__podium_speech_happy__2YSYT2N3.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.28931822273202074,
+      "correct": false,
+      "processing_time": 43.457039500000974,
+      "error": null
+    },
+    {
+      "file": "02_13__secret_conversation__CP5HFV3K.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.06817278841405705,
+      "correct": false,
+      "processing_time": 34.470734299997275,
+      "error": null
+    },
+    {
+      "file": "02_14__outside_talking_pan_laughing__3IUBEKCT.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.2957638629183338,
+      "correct": false,
+      "processing_time": 44.81623369999943,
+      "error": null
+    },
+    {
+      "file": "02_15__exit_phone_room__I8G2LWD1.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.33804083716609956,
+      "correct": false,
+      "processing_time": 43.59201279999979,
+      "error": null
+    },
+    {
+      "file": "02_15__exit_phone_room__MZWH8ATN.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.8889828299630089,
+      "correct": true,
+      "processing_time": 44.1865171999998,
+      "error": null
+    },
+    {
+      "file": "02_15__outside_talking_pan_laughing__I8G2LWD1.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.05844629230531099,
+      "correct": false,
+      "processing_time": 44.74793980000322,
+      "error": null
+    },
+    {
+      "file": "02_15__outside_talking_pan_laughing__SB6PMCO0.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.4512114603789629,
+      "correct": false,
+      "processing_time": 44.594584999998915,
+      "error": null
+    },
+    {
+      "file": "02_15__secret_conversation__MZWH8ATN.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.9751182458107135,
+      "correct": true,
+      "processing_time": 39.221054199999344,
+      "error": null
+    },
+    {
+      "file": "02_15__talking_against_wall__HTG660F8.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.9999999903303747,
+      "correct": true,
+      "processing_time": 44.52028619999692,
+      "error": null
+    },
+    {
+      "file": "02_15__talking_angry_couch__HTG660F8.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.7428354204076657,
+      "correct": true,
+      "processing_time": 46.28079130000333,
+      "error": null
+    },
+    {
+      "file": "02_15__talking_angry_couch__I8G2LWD1.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.9999999093266639,
+      "correct": true,
+      "processing_time": 45.966652399998566,
+      "error": null
+    },
+    {
+      "file": "02_15__walk_down_hall_angry__TN2CWM3K.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.9870067245078509,
+      "correct": true,
+      "processing_time": 43.83089860000109,
+      "error": null
+    },
+    {
+      "file": "09_20__podium_speech_happy__O5X0AWR9.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.16830398597986887,
+      "correct": false,
+      "processing_time": 45.05075610000131,
+      "error": null
+    },
+    {
+      "file": "09_20__talking_angry_couch__0IRM5ADD.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.9471814850269696,
+      "correct": true,
+      "processing_time": 46.12528800000291,
+      "error": null
+    },
+    {
+      "file": "09_25__walking_down_street_outside_angry__5041ODBN.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.6335865944073242,
+      "correct": true,
+      "processing_time": 45.26236540000173,
+      "error": null
+    },
+    {
+      "file": "10_22__kitchen_pan__EHARPYBT.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Real",
+      "confidence": 0.07138572503147561,
+      "correct": false,
+      "processing_time": 59.30431890000182,
+      "error": null
+    },
+    {
+      "file": "10_22__kitchen_still__EHARPYBT.mp4",
+      "true_label": "Fake",
+      "predicted_label": "Fake",
+      "confidence": 0.9013023533086164,
+      "correct": true,
+      "processing_time": 56.39120030000049,
+      "error": null
+    }
+  ]
+}

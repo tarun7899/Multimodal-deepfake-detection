@@ -1,73 +1,90 @@
-# Welcome to your Lovable project
+# Multimodal Deepfake Detection
 
-## Project info
+A full-stack application for detecting deepfake content in audio and video using AI models.
 
-**URL**: https://lovable.dev/projects/cc1de668-66b6-4b85-82ab-230e1d5f9844
+## Quick Start
 
-## How can I edit this code?
+### Prerequisites
+- Python 3.8+
+- Node.js 16+
+- FakeFormer repository at `D:\pre trained models\fake_former\FakeFormer-main`
+- FakeFormer model checkpoints at `D:\pre trained models\fake_former` (TopDownDetector_*.pth files)
+- AASIST model at `D:\aasist-main\aasist-main`
+- SyncNet repository at `D:\models\syncnet_python-master`
+- SyncNet weights at `D:\models\syncnet_python-master\data\syncnet_v2.model`
 
-There are several ways of editing your application.
+### Installation
 
-**Use Lovable**
+1. **Backend Setup**
+```bash
+cd backend
+pip install -r requirements.txt
+```
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/cc1de668-66b6-4b85-82ab-230e1d5f9844) and start prompting.
+2. **Frontend Setup**
+```bash
+npm install
+```
 
-Changes made via Lovable will be committed automatically to this repo.
+### Running
 
-**Use your preferred IDE**
+1. **Start Backend** (Terminal 1)
+```bash
+cd backend
+python app.py
+```
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+2. **Start Frontend** (Terminal 2)
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+3. **Access Application**
+```
+http://localhost:8080
+```
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Configuration
 
-**Use GitHub Codespaces**
+Set environment variables (optional):
+```bash
+FAKEFORMER_REPO_PATH=D:\pre trained models\fake_former\FakeFormer-main
+FAKEFORMER_MODEL_PATH=D:\pre trained models\fake_former\TopDownDetector_ViTSmall112_hm10_8SBI_Overlap100_MSE_AdamW_IN_5e5_FZ5_Batch32_200epochs_Drop0.2_Decay1e4_model_best.pth
+AASIST_ROOT=D:\aasist-main\aasist-main
+SYNCNET_REPO_PATH=D:\models\syncnet_python-master
+SYNCNET_MODEL_PATH=D:\models\syncnet_python-master\data\syncnet_v2.model
+SYNCNET_MIN_TRACK=25
+PORT=5000
+VITE_API_BASE_URL=http://localhost:5000
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## API Endpoints
 
-## What technologies are used for this project?
+- `GET /health` - Health check
+- `POST /predict/video` - Video detection
+- `POST /predict/audio` - Audio detection
+- `POST /predict/lipsync` - SyncNet lip synchronization detection only
+- `POST /predict/fusion` - Combined detection
 
-This project is built with:
+## Project Structure
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```
+├── backend/
+│   ├── app.py              # Flask API server
+│   ├── requirements.txt
+│   ├── models/             # Audio, video, and fusion detectors
+│   └── utils/              # File upload helpers
+├── src/                    # React frontend
+│   ├── components/
+│   └── pages/
+├── index.html
+├── package.json
+└── vite.config.ts
+```
 
-## How can I deploy this project?
+## Troubleshooting
 
-Simply open [Lovable](https://lovable.dev/projects/cc1de668-66b6-4b85-82ab-230e1d5f9844) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+- **"Failed to fetch"**: Start the backend first with `python app.py` in the `backend` folder.
+- **Model errors**: Check `http://localhost:5000/health` for `audio_error` / `video_error` / `syncnet_error` and verify model paths.
+- **SyncNet says dependency missing**: Run `pip install -r backend/requirements.txt` in the same Python environment used to start `backend/app.py`.
+- **SyncNet cannot find a face track**: Use a video with a clear, front-facing talking face, or lower `SYNCNET_MIN_TRACK` for short clips.

@@ -1,225 +1,25 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* Professional Design System - Enterprise Grade UI
-All colors MUST be HSL format for consistency
-*/
-
-@layer base {
-  :root {
-    /* Core Colors */
-    --background: 218 25% 97%;
-    --foreground: 218 32% 8%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 218 32% 8%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 218 32% 8%;
-
-    /* Primary Palette - Neural Network Theme */
-    --primary: 262 80% 55%;
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 262 65% 68%;
-    --primary-variant: 272 78% 62%;
-
-    /* Secondary Palette */
-    --secondary: 218 25% 93%;
-    --secondary-foreground: 218 32% 8%;
-
-    --muted: 218 25% 93%;
-    --muted-foreground: 218 18% 48%;
-
-    /* Accent Colors */
-    --accent: 16 100% 58%;
-    --accent-foreground: 0 0% 100%;
-    --accent-glow: 16 85% 70%;
-
-    /* Semantic Colors */
-    --success: 145 80% 38%;
-    --success-foreground: 0 0% 100%;
-    --success-glow: 145 65% 55%;
-
-    --warning: 42 95% 50%;
-    --warning-foreground: 0 0% 100%;
-    --warning-glow: 42 80% 65%;
-
-    --destructive: 358 85% 62%;
-    --destructive-foreground: 0 0% 100%;
-    --destructive-glow: 358 70% 75%;
-
-    /* Interactive Elements */
-    --border: 218 25% 88%;
-    --input: 218 25% 88%;
-    --ring: 262 80% 55%;
-
-    /* Professional Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-variant)));
-    --gradient-neural: linear-gradient(135deg, hsl(262 80% 55%), hsl(282 78% 65%), hsl(302 75% 70%));
-    --gradient-hero: linear-gradient(135deg, hsl(262 80% 55% / 0.95), hsl(282 78% 65% / 0.85));
-    --gradient-success: linear-gradient(135deg, hsl(var(--success)), hsl(var(--success-glow)));
-    --gradient-danger: linear-gradient(135deg, hsl(var(--destructive)), hsl(var(--destructive-glow)));
-    --gradient-warning: linear-gradient(135deg, hsl(var(--warning)), hsl(var(--warning-glow)));
-    --gradient-glass: linear-gradient(135deg, hsl(0 0% 100% / 0.1), hsl(0 0% 100% / 0.05));
-
-    /* Professional Shadows */
-    --shadow-neural: 0 20px 60px -12px hsl(262 80% 55% / 0.25);
-    --shadow-glow: 0 0 60px hsl(var(--primary-glow) / 0.4);
-    --shadow-card: 0 10px 40px -4px hsl(218 32% 8% / 0.1);
-    --shadow-floating: 0 25px 80px -12px hsl(218 32% 8% / 0.15);
-    --shadow-inset: inset 0 2px 4px hsl(218 32% 8% / 0.06);
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    /* Dark Mode Core */
-    --background: 220 30% 5%;
-    --foreground: 218 25% 95%;
-
-    --card: 220 28% 7%;
-    --card-foreground: 218 25% 95%;
-
-    --popover: 220 28% 7%;
-    --popover-foreground: 218 25% 95%;
-
-    /* Dark Primary Palette */
-    --primary: 262 75% 65%;
-    --primary-foreground: 220 30% 5%;
-    --primary-glow: 262 60% 75%;
-    --primary-variant: 272 73% 70%;
-
-    /* Dark Secondary */
-    --secondary: 220 28% 12%;
-    --secondary-foreground: 218 25% 95%;
-
-    --muted: 220 28% 12%;
-    --muted-foreground: 218 15% 65%;
-
-    /* Dark Accent */
-    --accent: 16 95% 65%;
-    --accent-foreground: 220 30% 5%;
-    --accent-glow: 16 80% 75%;
-
-    /* Dark Semantic Colors */
-    --success: 145 75% 45%;
-    --success-foreground: 220 30% 5%;
-    --success-glow: 145 60% 60%;
-
-    --warning: 42 90% 58%;
-    --warning-foreground: 220 30% 5%;
-    --warning-glow: 42 75% 70%;
-
-    --destructive: 358 80% 68%;
-    --destructive-foreground: 220 30% 5%;
-    --destructive-glow: 358 65% 80%;
-
-    /* Dark Interactive */
-    --border: 220 28% 15%;
-    --input: 220 28% 15%;
-    --ring: 262 75% 65%;
-
-    /* Dark Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-variant)));
-    --gradient-neural: linear-gradient(135deg, hsl(262 75% 65%), hsl(282 73% 70%), hsl(302 70% 75%));
-    --gradient-hero: linear-gradient(135deg, hsl(262 75% 65% / 0.9), hsl(282 73% 70% / 0.8));
-    --gradient-glass: linear-gradient(135deg, hsl(0 0% 100% / 0.05), hsl(0 0% 100% / 0.02));
-
-    /* Dark Shadows */
-    --shadow-neural: 0 20px 60px -12px hsl(262 75% 65% / 0.3);
-    --shadow-glow: 0 0 60px hsl(var(--primary-glow) / 0.3);
-    --shadow-card: 0 10px 40px -4px hsl(220 30% 5% / 0.3);
-    --shadow-floating: 0 25px 80px -12px hsl(220 30% 5% / 0.4);
-    --shadow-inset: inset 0 2px 4px hsl(220 30% 5% / 0.1);
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+/* Basic CSS Reset */
+* {
+  box-sizing: border-box;
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+}
 
-  body {
-    @apply bg-background text-foreground antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
-  }
+button {
+  font-family: Arial, sans-serif;
+}
 
-  /* Professional Typography */
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold tracking-tight;
-  }
+button:hover {
+  opacity: 0.9;
+}
 
-  /* Glass Morphism Effects */
-  .glass {
-    backdrop-filter: blur(16px) saturate(180%);
-    background: var(--gradient-glass);
-    border: 1px solid hsl(0 0% 100% / 0.1);
-  }
-
-  /* Neural Network Styling */
-  .neural-border {
-    background: var(--gradient-neural);
-    padding: 2px;
-    border-radius: inherit;
-  }
-
-  .neural-border > * {
-    background: hsl(var(--background));
-    border-radius: calc(inherit - 2px);
-  }
-
-  /* Professional Animations */
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .animate-glow-pulse {
-    animation: glow-pulse 3s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-  }
-
-  @keyframes glow-pulse {
-    0%, 100% { box-shadow: var(--shadow-neural); }
-    50% { box-shadow: var(--shadow-glow); }
-  }
-
-  /* Smooth Scrolling */
-  html {
-    scroll-behavior: smooth;
-  }
-
-  /* Focus Improvements */
-  :focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 2px;
-  }
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }

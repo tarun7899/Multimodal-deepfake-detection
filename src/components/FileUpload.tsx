@@ -1,41 +1,15 @@
 import { useState, useRef } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Upload, File, X } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 interface FileUploadProps {
   accept: string;
   type: 'audio' | 'video';
-  onFileSelect: (file: File) => void;
+  onFileSelect: (file: File | null) => void;
   disabled?: boolean;
 }
 
 export const FileUpload = ({ accept, type, onFileSelect, disabled }: FileUploadProps) => {
-  const [dragActive, setDragActive] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const handleDrag = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (e.type === "dragenter" || e.type === "dragover") {
-      setDragActive(true);
-    } else if (e.type === "dragleave") {
-      setDragActive(false);
-    }
-  };
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setDragActive(false);
-    
-    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-      const file = e.dataTransfer.files[0];
-      handleFileSelect(file);
-    }
-  };
 
   const handleFileSelect = (file: File) => {
     setSelectedFile(file);
@@ -44,7 +18,42 @@ export const FileUpload = ({ accept, type, onFileSelect, disabled }: FileUploadP
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
-      handleFileSelect(e.target.files[0]);
+      const file = e.target.files[0];
+      
+      // Validate file type
+      const fileExtension = '.' + file.name.split('.').pop()?.toLowerCase();
+      const acceptedExtensions = accept.split(',').map(ext => ext.trim().toLowerCase());
+      
+      // Check if file matches accepted types (extension or MIME type)
+      const hasMimeType = acceptedExtensions.some(ext => ext.includes('/*'));
+      const matchesExtension = acceptedExtensions.some(ext => 
+        ext === fileExtension.toLowerCase() || ext === fileExtension
+      );
+      const matchesMimeType = hasMimeType && (
+        (type === 'video' && file.type.startsWith('video/')) ||
+        (type === 'audio' && file.type.startsWith('audio/'))
+      );
+      
+      if (!matchesExtension && !matchesMimeType) {
+        const supportedFormats = accept
+          .replace(/video\/\*|audio\/\*/g, '')
+          .replace(/\./g, '')
+          .replace(/,/g, ', ')
+          .trim();
+        alert(`Invalid file type. Please upload a ${type} file. Supported formats: ${supportedFormats || type + ' files'}`);
+        e.target.value = ''; // Clear the input
+        return;
+      }
+      
+      // Validate file size (max 500MB for videos, 100MB for audio)
+      const maxSize = type === 'video' ? 500 * 1024 * 1024 : 100 * 1024 * 1024;
+      if (file.size > maxSize) {
+        alert(`File is too large. Maximum size: ${type === 'video' ? '500MB' : '100MB'}`);
+        e.target.value = ''; // Clear the input
+        return;
+      }
+      
+      handleFileSelect(file);
     }
   };
 
@@ -53,77 +62,72 @@ export const FileUpload = ({ accept, type, onFileSelect, disabled }: FileUploadP
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
+    onFileSelect(null);
+  };
+
+  const uploadAreaStyle: React.CSSProperties = {
+    border: '2px dashed #ccc',
+    borderRadius: '8px',
+    padding: '30px',
+    textAlign: 'center',
+    backgroundColor: '#f9f9f9',
+    cursor: disabled ? 'not-allowed' : 'pointer',
+    opacity: disabled ? 0.6 : 1
   };
 
   return (
-    <Card className="w-full">
-      <CardContent className="p-6">
-        <div
-          className={cn(
-            "relative border-2 border-dashed rounded-lg p-8 text-center transition-all duration-300",
-            dragActive 
-              ? "border-primary bg-primary/10 scale-105" 
-              : "border-border hover:border-primary/50",
-            disabled && "opacity-50 pointer-events-none"
-          )}
-          onDragEnter={handleDrag}
-          onDragLeave={handleDrag}
-          onDragOver={handleDrag}
-          onDrop={handleDrop}
-        >
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept={accept}
-            onChange={handleInputChange}
-            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-            disabled={disabled}
-          />
-          
-          {selectedFile ? (
-            <div className="space-y-4">
-              <div className="flex items-center justify-center w-16 h-16 mx-auto bg-primary/10 rounded-full">
-                <File className="w-8 h-8 text-primary" />
-              </div>
-              <div>
-                <p className="font-medium text-foreground">{selectedFile.name}</p>
-                <p className="text-sm text-muted-foreground">
-                  {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
-                </p>
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={clearFile}
-                className="mt-2"
-              >
-                <X className="w-4 h-4 mr-2" />
-                Remove
-              </Button>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              <div className="flex items-center justify-center w-16 h-16 mx-auto bg-primary/10 rounded-full">
-                <Upload className="w-8 h-8 text-primary" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-foreground">
-                  Upload {type} file
-                </h3>
-                <p className="text-sm text-muted-foreground mt-2">
-                  Drag and drop your {type} file here, or click to browse
-                </p>
-                <p className="text-xs text-muted-foreground mt-1">
-                  Supported formats: {accept.split(',').join(', ')}
-                </p>
-              </div>
-              <Button variant="upload" size="lg">
-                Choose File
-              </Button>
-            </div>
-          )}
-        </div>
-      </CardContent>
-    </Card>
+    <div>
+      <div
+        style={uploadAreaStyle}
+        onClick={() => !disabled && fileInputRef.current?.click()}
+      >
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept={accept}
+          onChange={handleInputChange}
+          style={{ display: 'none' }}
+          disabled={disabled}
+          capture={type === 'video' ? undefined : false}
+        />
+        
+        {selectedFile ? (
+          <div>
+            <p style={{ fontSize: '14px', color: '#333', marginBottom: '5px', fontWeight: 'bold' }}>
+              {selectedFile.name}
+            </p>
+            <p style={{ fontSize: '12px', color: '#666', marginBottom: '10px' }}>
+              {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
+            </p>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                clearFile();
+              }}
+              style={{
+                padding: '6px 12px',
+                fontSize: '12px',
+                backgroundColor: '#f44336',
+                color: 'white',
+                border: 'none',
+                borderRadius: '4px',
+                cursor: 'pointer'
+              }}
+            >
+              Remove
+            </button>
+          </div>
+        ) : (
+          <div>
+            <p style={{ fontSize: '16px', color: '#333', marginBottom: '8px' }}>
+              Click to upload {type} file
+            </p>
+            <p style={{ fontSize: '12px', color: '#666' }}>
+              Supported: {accept.replace(/\./g, '').replace(/,/g, ', ')}
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
   );
 };
